@@ -1,0 +1,24 @@
+[package]
+name = "reflara-cli-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Shared CLI runtime for the Reflara developer toolkit"
+readme = "README.md"
+
+[dependencies]
+reflara-core = { workspace = true }
+reflara-events = { workspace = true }
+reflara-replay = { workspace = true }
+reflara-validate = { workspace = true }
+reflara-index = { workspace = true }
+reflara-diff-lite = { workspace = true }
+reflara-analyzer = { workspace = true }
+reflara-rules = { workspace = true }
+reflara-import = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }

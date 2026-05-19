@@ -1,0 +1,19 @@
+# CODEOWNERS — https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# The Reflara team owns all code by default.
+# Adjust this file once you have a contributor team on GitHub.
+
+*                   @reflara/core
+
+# Python SDK
+sdk/reflara/       @reflara/sdk-python
+sdk/pyproject.toml  @reflara/sdk-python
+
+# TypeScript SDK
+sdk/typescript/     @reflara/sdk-typescript
+
+# Type schemas
+packages/execution-types/ @reflara/core
+
+# Test fixtures
+packages/fixtures/  @reflara/core

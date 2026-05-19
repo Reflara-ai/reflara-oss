@@ -1,0 +1,21 @@
+{
+  "name": "reflara-oss",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reflara OSS — SDK, trace event schemas, and developer tooling for instrumenting AI agents.",
+  "workspaces": [
+    "packages/*",
+    "sdk/typescript"
+  ],
+  "scripts": {
+    "build": "npm run --workspaces --if-present build",
+    "typecheck": "npm run --workspaces --if-present typecheck",
+    "test": "npm run --workspaces --if-present test",
+    "lint": "npm run --workspaces --if-present lint"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "packageManager": "npm@10.8.2"
+}

@@ -1,0 +1,17 @@
+[package]
+name = "reflara-import"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Import external logs (JSONL, OpenAI/Anthropic chat completions) into Reflara replay artifacts"
+readme = "README.md"
+
+[dependencies]
+reflara-core = { workspace = true }
+reflara-events = { workspace = true }
+reflara-replay = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }

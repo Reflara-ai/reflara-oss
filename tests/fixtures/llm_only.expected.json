@@ -1,0 +1,9 @@
+{
+  "trace_id": "6c6c6d5f6f6e6c790000000000000000",
+  "agent_name": "fixture_llm_agent",
+  "frame_count": 4,
+  "schema_version": 1,
+  "content_hash": "bbb8cd301bd951ba73759090736a15e58ee46d4b835ee48223deb8901ad6798b",
+  "compression": "none",
+  "notes": "single llm.start/llm.end pair plus agent lifecycle"
+}

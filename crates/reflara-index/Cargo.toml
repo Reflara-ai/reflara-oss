@@ -1,0 +1,23 @@
+[package]
+name = "reflara-index"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Local indexing and query primitives for Reflara traces"
+readme = "README.md"
+
+[dependencies]
+reflara-core = { workspace = true }
+reflara-events = { workspace = true }
+reflara-replay = { workspace = true }
+serde = { workspace = true }
+bincode = { workspace = true }
+thiserror = { workspace = true }
+ahash = { workspace = true }
+smallvec = { workspace = true }
+twox-hash = { workspace = true }
+
+[dev-dependencies]
+serde_json = { workspace = true }

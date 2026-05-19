@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reflara.dev/schemas/replay_artifact.schema.json",
+  "title": "Reflara Replay Artifact (JSON form)",
+  "description": "The replay artifact format is a binary file (see ARTIFACT_MAGIC=NRT1 in reflara_replay). The JSON form documented here is what you get when you `reflara replay export --format json` — useful for tooling that needs the decoded shape but doesn't need the integrity wrapper.",
+  "type": "object",
+  "required": ["header", "events"],
+  "properties": {
+    "header": {
+      "type": "object",
+      "required": ["trace_id", "started_at_ns", "ended_at_ns", "schema_version", "frame_count", "compression", "content_hash"],
+      "properties": {
+        "trace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+        "agent_name": { "type": "string" },
+        "started_at_ns": { "type": "integer", "minimum": 0 },
+        "ended_at_ns": { "type": "integer", "minimum": 0 },
+        "schema_version": { "type": "integer", "minimum": 1 },
+        "frame_count": { "type": "integer", "minimum": 0 },
+        "compression": { "enum": ["none", "zstd"] },
+        "content_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "metadata": {}
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": { "$ref": "trace_event.schema.json" }
+    }
+  }
+}

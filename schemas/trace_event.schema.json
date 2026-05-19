@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://reflara.dev/schemas/trace_event.schema.json",
+  "title": "Reflara TraceEvent",
+  "description": "Canonical event schema produced by every Reflara SDK. Matches `reflara_events::TraceEvent` and `packages/execution-types/src/trace.ts`.",
+  "type": "object",
+  "required": ["event_id", "trace_id", "span_id", "timestamp_ns", "type"],
+  "properties": {
+    "event_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "trace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "span_id":  { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "parent_span_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+    "timestamp_ns": { "type": "integer", "minimum": 0 },
+    "duration_ns": { "type": "integer", "minimum": 0 },
+    "type": {
+      "type": "string",
+      "enum": [
+        "agent.start", "agent.end",
+        "llm.start", "llm.chunk", "llm.end",
+        "tool.start", "tool.end",
+        "memory.read", "memory.write",
+        "retrieval.start", "retrieval.end",
+        "provider.switch", "retry", "orchestration.decision",
+        "cache.hit", "cache.miss",
+        "error", "cancellation", "user.annotation"
+      ]
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": true,
+  "allOf": [
+    { "if": { "properties": { "type": { "const": "llm.end" } } },
+      "then": {
+        "required": ["provider", "model", "prompt_tokens", "completion_tokens", "finish_reason"],
+        "properties": {
+          "provider": { "type": "string" },
+          "model": { "type": "string" },
+          "prompt_tokens": { "type": "integer", "minimum": 0 },
+          "completion_tokens": { "type": "integer", "minimum": 0 },
+          "cost_usd": { "type": "number" },
+          "latency_ms": { "type": "integer", "minimum": 0 },
+          "finish_reason": { "enum": ["stop", "length", "tool_use", "content_filter", "error"] },
+          "cached": { "type": "boolean" }
+        }
+      }
+    },
+    { "if": { "properties": { "type": { "const": "tool.end" } } },
+      "then": {
+        "required": ["tool_name", "status"],
+        "properties": {
+          "tool_name": { "type": "string" },
+          "status": { "enum": ["success", "failed"] },
+          "latency_ms": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    { "if": { "properties": { "type": { "const": "retry" } } },
+      "then": {
+        "required": ["attempt", "max_attempts", "backoff_ms", "reason"],
+        "properties": {
+          "attempt": { "type": "integer", "minimum": 1 },
+          "max_attempts": { "type": "integer", "minimum": 1 },
+          "backoff_ms": { "type": "integer", "minimum": 0 },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  ]
+}

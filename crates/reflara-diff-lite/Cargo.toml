@@ -1,0 +1,19 @@
+[package]
+name = "reflara-diff-lite"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Public-safe structural diff primitives for Reflara traces"
+readme = "README.md"
+
+[dependencies]
+reflara-core = { workspace = true }
+reflara-events = { workspace = true }
+reflara-replay = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+smallvec = { workspace = true }
+ahash = { workspace = true }

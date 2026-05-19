@@ -1,0 +1,34 @@
+[package]
+name = "reflara-benchmarks"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Criterion benchmarks for the Reflara native core"
+publish = false
+
+[dependencies]
+reflara-core = { workspace = true }
+reflara-events = { workspace = true }
+reflara-replay = { workspace = true }
+reflara-validate = { workspace = true }
+reflara-index = { workspace = true }
+reflara-diff-lite = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[dev-dependencies]
+criterion = { workspace = true }
+
+[[bench]]
+name = "core_bench"
+harness = false
+
+[[bench]]
+name = "replay_bench"
+harness = false
+
+[[bench]]
+name = "index_bench"
+harness = false

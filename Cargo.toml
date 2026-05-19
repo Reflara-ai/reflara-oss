@@ -1,0 +1,95 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/reflara-core",
+    "crates/reflara-events",
+    "crates/reflara-replay",
+    "crates/reflara-validate",
+    "crates/reflara-index",
+    "crates/reflara-diff-lite",
+    "crates/reflara-analyzer",
+    "crates/reflara-rules",
+    "crates/reflara-import",
+    "crates/reflara-cli-core",
+    "cli",
+    "bindings/python",
+    "bindings/node",
+    "benchmarks",
+    "examples",
+]
+default-members = [
+    "crates/reflara-core",
+    "crates/reflara-events",
+    "crates/reflara-replay",
+    "crates/reflara-validate",
+    "crates/reflara-index",
+    "crates/reflara-diff-lite",
+    "crates/reflara-analyzer",
+    "crates/reflara-rules",
+    "crates/reflara-import",
+    "crates/reflara-cli-core",
+    "cli",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.78"
+license = "MIT"
+repository = "https://github.com/reflara/reflara-oss"
+homepage = "https://reflara.dev"
+authors = ["Reflara Contributors"]
+readme = "README.md"
+
+[workspace.dependencies]
+reflara-core = { path = "crates/reflara-core", version = "0.1.0" }
+reflara-events = { path = "crates/reflara-events", version = "0.1.0" }
+reflara-replay = { path = "crates/reflara-replay", version = "0.1.0" }
+reflara-validate = { path = "crates/reflara-validate", version = "0.1.0" }
+reflara-index = { path = "crates/reflara-index", version = "0.1.0" }
+reflara-diff-lite = { path = "crates/reflara-diff-lite", version = "0.1.0" }
+reflara-analyzer = { path = "crates/reflara-analyzer", version = "0.1.0" }
+reflara-rules = { path = "crates/reflara-rules", version = "0.1.0" }
+reflara-import = { path = "crates/reflara-import", version = "0.1.0" }
+reflara-cli-core = { path = "crates/reflara-cli-core", version = "0.1.0" }
+
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+serde_bytes = "0.11"
+bincode = { version = "2.0", features = ["serde"] }
+thiserror = "1.0"
+anyhow = "1.0"
+blake3 = "1.5"
+hex = "0.4"
+zstd = "0.13"
+crc32fast = "1.4"
+indexmap = { version = "2.2", features = ["serde"] }
+ahash = { version = "0.8", features = ["serde"] }
+smallvec = { version = "1.13", features = ["serde", "union"] }
+once_cell = "1.19"
+rayon = "1.10"
+parking_lot = "0.12"
+clap = { version = "4.5", features = ["derive", "env"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+criterion = { version = "0.5", features = ["html_reports"] }
+proptest = "1.5"
+tempfile = "3.10"
+memmap2 = "0.9"
+twox-hash = "1.6"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = false
+strip = "debuginfo"
+
+[profile.bench]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+debug = true
+
+[profile.dev]
+opt-level = 1

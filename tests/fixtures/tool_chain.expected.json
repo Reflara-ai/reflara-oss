@@ -1,0 +1,9 @@
+{
+  "trace_id": "746f6f6c5f636861696e000000000000",
+  "agent_name": "fixture_tool_agent",
+  "frame_count": 8,
+  "schema_version": 1,
+  "content_hash": "8d5eafece0cefc96a1c1b146c72f930ca2ef4ec3cc1538093d85511b0e919165",
+  "compression": "none",
+  "notes": "agent → llm → tool → llm chain"
+}

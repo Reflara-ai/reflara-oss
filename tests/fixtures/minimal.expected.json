@@ -1,0 +1,9 @@
+{
+  "trace_id": "6d696e696d616c000000000000000000",
+  "agent_name": "fixture_agent",
+  "frame_count": 2,
+  "schema_version": 1,
+  "content_hash": "d9c9869bbca7abd0cbffdd72a72f81d262d744f557e66e44f8f023f117b3a700",
+  "compression": "none",
+  "notes": "minimal replay: agent.start → agent.end"
+}

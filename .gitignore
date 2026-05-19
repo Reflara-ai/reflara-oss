@@ -1,0 +1,10 @@
+target/
+node_modules/
+dist/
+build/
+.next/
+coverage/
+__pycache__/
+.venv/
+.env
+*.pyc

@@ -1,0 +1,26 @@
+[package]
+name = "reflara-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+description = "Foundational types for Reflara: IDs, timestamps, hashes, errors, and codecs"
+readme = "README.md"
+keywords = ["reflara", "tracing", "agents", "ai", "observability"]
+categories = ["development-tools::debugging", "data-structures"]
+
+[dependencies]
+serde = { workspace = true }
+serde_json = { workspace = true }
+bincode = { workspace = true }
+thiserror = { workspace = true }
+blake3 = { workspace = true }
+hex = { workspace = true }
+zstd = { workspace = true }
+crc32fast = { workspace = true }
+once_cell = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }

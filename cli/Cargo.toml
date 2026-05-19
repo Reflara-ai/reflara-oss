@@ -1,0 +1,28 @@
+[package]
+name = "reflara-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Command-line interface for the Reflara open-source toolkit"
+readme = "README.md"
+
+[[bin]]
+name = "reflara"
+path = "src/main.rs"
+
+[dependencies]
+reflara-cli-core = { workspace = true }
+reflara-core = { workspace = true }
+reflara-events = { workspace = true }
+reflara-replay = { workspace = true }
+reflara-validate = { workspace = true }
+reflara-index = { workspace = true }
+reflara-diff-lite = { workspace = true }
+clap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

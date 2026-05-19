@@ -1,0 +1,31 @@
+[package]
+name = "reflara-py"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Python bindings for the Reflara native core"
+readme = "README.md"
+publish = false
+
+[lib]
+name = "reflara_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+reflara-core = { workspace = true }
+reflara-events = { workspace = true }
+reflara-replay = { workspace = true }
+reflara-validate = { workspace = true }
+reflara-index = { workspace = true }
+reflara-diff-lite = { workspace = true }
+reflara-analyzer = { workspace = true }
+reflara-rules = { workspace = true }
+reflara-import = { workspace = true }
+pyo3 = { version = "0.22", features = ["extension-module", "abi3-py39"] }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+default = []

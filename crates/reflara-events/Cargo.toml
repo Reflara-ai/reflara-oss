@@ -1,0 +1,17 @@
+[package]
+name = "reflara-events"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Canonical event schemas for the Reflara trace format"
+readme = "README.md"
+
+[dependencies]
+reflara-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+smallvec = { workspace = true }
+indexmap = { workspace = true }

@@ -1,0 +1,25 @@
+[package]
+name = "reflara-replay"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Local replay artifact format and timeline traversal"
+readme = "README.md"
+
+[dependencies]
+reflara-core = { workspace = true }
+reflara-events = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+bincode = { workspace = true }
+thiserror = { workspace = true }
+zstd = { workspace = true }
+crc32fast = { workspace = true }
+indexmap = { workspace = true }
+smallvec = { workspace = true }
+memmap2 = { workspace = true }
+
+[dev-dependencies]
+reflara-validate = { workspace = true }

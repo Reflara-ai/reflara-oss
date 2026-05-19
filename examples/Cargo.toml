@@ -1,0 +1,25 @@
+[package]
+name = "reflara-examples"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[dependencies]
+reflara-core = { path = "../crates/reflara-core" }
+reflara-events = { path = "../crates/reflara-events" }
+reflara-replay = { path = "../crates/reflara-replay" }
+reflara-validate = { path = "../crates/reflara-validate" }
+serde_json = "1.0"
+
+[dependencies.serde]
+version = "1.0"
+features = ["derive"]
+
+[[example]]
+name = "rust_quickstart"
+path = "rust_quickstart.rs"
+
+[[example]]
+name = "regen_fixtures"
+path = "regen_fixtures.rs"

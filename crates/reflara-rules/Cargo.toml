@@ -1,0 +1,20 @@
+[package]
+name = "reflara-rules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+authors.workspace = true
+description = "Declarative rule engine for local Reflara trace checks"
+readme = "README.md"
+
+[dependencies]
+reflara-core = { workspace = true }
+reflara-events = { workspace = true }
+reflara-replay = { workspace = true }
+reflara-index = { workspace = true }
+reflara-analyzer = { workspace = true }
+reflara-diff-lite = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
